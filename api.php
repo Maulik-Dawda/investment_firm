@@ -36,6 +36,9 @@ if ($action === 'get_office_state') {
 
     // Stats
     $totalEmployees = count($employees);
+    $totalCompanies = (int)$pdo->query("SELECT COUNT(*) FROM companies")->fetchColumn();
+    $totalTeamHeads = (int)$pdo->query("SELECT COUNT(*) FROM employees WHERE role = 'TEAM_HEAD'")->fetchColumn();
+    $totalBosses = (int)$pdo->query("SELECT COUNT(*) FROM employees WHERE role = 'BOSS'")->fetchColumn();
     $totalTips = (int)$pdo->query("SELECT COUNT(*) FROM stock_tips")->fetchColumn();
     $avgWinProb = (float)$pdo->query("SELECT AVG(win_probability) FROM stock_tips")->fetchColumn();
 
@@ -44,9 +47,9 @@ if ($action === 'get_office_state') {
         'timestamp' => date('Y-m-d H:i:s'),
         'stats' => [
             'total_employees' => $totalEmployees,
-            'total_companies_tracked' => 50,
-            'total_team_heads' => 10,
-            'total_bosses' => 1,
+            'total_companies_tracked' => $totalCompanies,
+            'total_team_heads' => $totalTeamHeads,
+            'total_bosses' => $totalBosses,
             'ceo' => 'Maulik',
             'active_tips_count' => $totalTips,
             'avg_win_probability_pct' => round(($avgWinProb ? $avgWinProb : 0.965) * 100, 1)
@@ -60,7 +63,7 @@ if ($action === 'get_office_state') {
 }
 
 if ($action === 'get_tips') {
-    $tips = $pdo->query("SELECT * FROM stock_tips ORDER BY id DESC LIMIT 20")->fetchAll();
+    $tips = $pdo->query("SELECT * FROM stock_tips ORDER BY id DESC LIMIT 50")->fetchAll();
     jsonResponse([
         'status' => 'SUCCESS',
         'count' => count($tips),

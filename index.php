@@ -6,7 +6,7 @@ require_once __DIR__ . '/config.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo APP_NAME; ?> - 24/7 Animated Virtual Office</title>
+    <title><?php echo APP_NAME; ?> - 24/7 Animated Virtual Office (500 Companies)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons CDN -->
@@ -27,9 +27,9 @@ require_once __DIR__ . '/config.php';
                 </div>
                 <div>
                     <h1 class="font-black text-lg text-white tracking-tight flex items-center gap-2">
-                        MAULIK CAPITAL <span class="text-amber-400 text-xs px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40">AI INVESTMENT FIRM</span>
+                        MAULIK CAPITAL <span class="text-amber-400 text-xs px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40">AI INVESTMENT FIRM (500 STOCKS)</span>
                     </h1>
-                    <p class="text-xs text-slate-400">24/7 Live Autonomous Virtual Office & Stock Intelligence Engine</p>
+                    <p class="text-xs text-slate-400">24/7 Live Autonomous Virtual Office (615 Staff | 500 Company Analysts)</p>
                 </div>
             </div>
 
@@ -37,11 +37,11 @@ require_once __DIR__ . '/config.php';
             <div class="hidden lg:flex items-center space-x-6 text-xs bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
                 <div>
                     <span class="text-slate-400 block text-[10px]">Total Staff</span>
-                    <span id="stat-total-emp" class="font-extrabold text-slate-200 text-sm">66</span>
+                    <span id="stat-total-emp" class="font-extrabold text-slate-200 text-sm">615</span>
                 </div>
                 <div class="border-l border-slate-800 pl-4">
                     <span class="text-slate-400 block text-[10px]">Companies Tracked</span>
-                    <span id="stat-companies" class="font-extrabold text-cyan-400 text-sm">50</span>
+                    <span id="stat-companies" class="font-extrabold text-cyan-400 text-sm">500</span>
                 </div>
                 <div class="border-l border-slate-800 pl-4">
                     <span class="text-slate-400 block text-[10px]">Active Tips</span>
@@ -118,14 +118,14 @@ require_once __DIR__ . '/config.php';
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div class="flex items-center space-x-2">
                     <i class="fas fa-layer-group text-amber-400"></i>
-                    <h2 class="font-extrabold text-base text-slate-200">24/7 ANIMATED VIRTUAL OFFICE FLOORPLAN</h2>
+                    <h2 class="font-extrabold text-base text-slate-200">24/7 ANIMATED VIRTUAL OFFICE FLOORPLAN (615 STAFF)</h2>
                 </div>
                 <span class="text-xs text-slate-400"><i class="fas fa-mouse-pointer mr-1"></i>Click any desk or employee to inspect real-time AI analytics</span>
             </div>
 
-            <!-- 1. Executive Suite (Maulik CEO & Senior Boss) -->
+            <!-- 1. Executive Suite (Maulik CEO & 10 Senior Department Bosses) -->
             <div>
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3"><i class="fas fa-crown text-amber-400 mr-1.5"></i>Executive Suite & Department Boss</h3>
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3"><i class="fas fa-crown text-amber-400 mr-1.5"></i>Executive Suite & 10 Department Bosses</h3>
                 <div id="executive-suite">
                     <!-- Rendered by office.js -->
                 </div>
@@ -139,36 +139,46 @@ require_once __DIR__ . '/config.php';
                 </div>
             </div>
 
-            <!-- 3. Team Heads Management Pods (10 Team Heads) -->
+            <!-- 3. Team Heads Management Pods (100 Team Heads) -->
             <div>
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3"><i class="fas fa-user-shield text-blue-400 mr-1.5"></i>Level 2 Sector Cluster Team Heads (10 Team Heads - 5 Analysts Per Head)</h3>
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3"><i class="fas fa-user-shield text-blue-400 mr-1.5"></i>Level 2 Sector Cluster Team Heads (100 Team Heads - 5 Analysts Per Head)</h3>
                 <div id="team-heads-floor" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
                     <!-- Rendered by office.js -->
                 </div>
             </div>
 
-            <!-- 4. Indian Stock Market Listed Company Analysts (50 Company Analysts) -->
+            <!-- 4. Indian Stock Market Listed Company Analysts (500 Company Analysts) -->
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i class="fas fa-building text-emerald-400 mr-1.5"></i>Indian Stock Market Company Analysts (Dedicated 1-to-1 Analysts for Listed Companies)</h3>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i class="fas fa-building text-emerald-400 mr-1.5"></i>Indian Stock Market Listed Company Analysts (500 Dedicated 1-to-1 Analysts)</h3>
                     
                     <!-- Search & Filter Controls -->
                     <div class="flex items-center space-x-3 text-xs">
                         <select id="sector-filter" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 focus:outline-none focus:border-amber-400">
-                            <option value="ALL">All Sectors (50 Companies)</option>
-                            <option value="IT & Software">IT & Software</option>
+                            <option value="ALL">All Sectors (500 Companies)</option>
                             <option value="Banking & Finance">Banking & Finance</option>
-                            <option value="Automotive">Automotive</option>
-                            <option value="Pharmaceuticals">Pharmaceuticals</option>
-                            <option value="Energy & Telecom">Energy & Telecom</option>
+                            <option value="IT & Software">IT & Software</option>
+                            <option value="Automotive & Components">Automotive & Components</option>
+                            <option value="Pharmaceuticals & Healthcare">Pharmaceuticals & Healthcare</option>
+                            <option value="Energy, Oil & Gas">Energy, Oil & Gas</option>
+                            <option value="FMCG & Consumer Goods">FMCG & Consumer Goods</option>
                             <option value="Metals & Mining">Metals & Mining</option>
-                            <option value="FMCG">FMCG</option>
+                            <option value="Infrastructure & Defense">Infrastructure & Defense</option>
+                            <option value="Chemicals & Fertilizers">Chemicals & Fertilizers</option>
+                            <option value="Consumer Durables & Retail">Consumer Durables & Retail</option>
+                            <option value="Real Estate & Building Materials">Real Estate & Building Materials</option>
+                            <option value="Textiles & Agriculture">Textiles & Agriculture</option>
                         </select>
-                        <input id="company-search" type="text" placeholder="Search company or symbol..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-amber-400 w-48">
+                        <input id="company-search" type="text" placeholder="Search company or symbol..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-amber-400 w-52">
                     </div>
                 </div>
 
                 <div id="analyst-floor" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-2.5">
+                    <!-- Rendered by office.js -->
+                </div>
+
+                <!-- Analyst Floor Pagination -->
+                <div id="analyst-pagination" class="mt-4">
                     <!-- Rendered by office.js -->
                 </div>
             </div>
@@ -192,7 +202,7 @@ require_once __DIR__ . '/config.php';
                     </div>
                     <div>
                         <h3 class="font-extrabold text-lg text-white">MAULIK'S MASTER AI STOCK TIPS TERMINAL</h3>
-                        <p class="text-xs text-amber-400 font-semibold">95%+ Probability Target Engine (Indian Stock Market)</p>
+                        <p class="text-xs text-amber-400 font-semibold">95%+ Probability Target Engine (500-Stock Universe)</p>
                     </div>
                 </div>
                 <button onclick="closeTipsModal()" class="text-slate-400 hover:text-white text-2xl p-1">&times;</button>

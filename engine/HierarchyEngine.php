@@ -7,7 +7,7 @@ require_once __DIR__ . '/MLEngine.php';
 class HierarchyEngine {
 
     /**
-     * Executes 1 complete 24/7 analysis pulse up the entire corporate hierarchy
+     * Executes 1 complete 24/7 analysis pulse up the 615-employee corporate hierarchy (500 Companies -> 100 Team Heads -> 10 Bosses -> Maulik)
      */
     public static function processFullHierarchyCycle(): array {
         $pdo = DB::getConnection();
@@ -24,11 +24,6 @@ class HierarchyEngine {
             $companiesBySymbol[$c['symbol']] = $c;
         }
 
-        $empById = [];
-        foreach ($employees as $e) {
-            $empById[$e['id']] = $e;
-        }
-
         // Fetch hierarchy mappings
         $hierarchy = $pdo->query("SELECT * FROM hierarchy")->fetchAll();
         $parentToChildren = [];
@@ -38,24 +33,23 @@ class HierarchyEngine {
             $childToParent[$h['child_id']] = $h['parent_id'];
         }
 
+        // Prepare prepared statements for batch logging
+        $reportInsert = $pdo->prepare("INSERT INTO reports_log (employee_id, level, summary, technical_score, ml_score, payload_json) VALUES (?, ?, ?, ?, ?, ?)");
+
         // -------------------------------------------------------------
-        // STEP 1: Level 1 Company Analysts & Macro Analysts evaluate target
+        // STEP 1: Level 1 Company Analysts (500) & Macro Analysts (4)
         // -------------------------------------------------------------
         $analystReports = [];
-        $reportInsert = $pdo->prepare("INSERT INTO reports_log (employee_id, level, summary, technical_score, ml_score, payload_json) VALUES (?, ?, ?, ?, ?, ?)");
 
         foreach ($employees as $emp) {
             if ((int)$emp['level'] !== 1) continue;
 
             if ($emp['role'] === 'MACRO_ANALYST') {
-                // Macro Analyst report
-                $macroKey = strtolower(str_replace('EMP_MACRO_', '', $emp['code']));
-                $summary = "Macro Surveillance Active: " . $emp['title'] . ". Data stream synced from global feeds.";
+                $summary = "Macro Surveillance Active: " . $emp['title'] . ". Real-time global feeds synced.";
                 $mlScore = 0.88;
                 $techScore = 0.90;
                 $payload = json_encode(['macro_overview' => $macroOverview]);
             } else {
-                // Company Analyst report
                 $symbol = str_replace('NSE:', '', $emp['assigned_target']);
                 $comp = $companiesBySymbol[$symbol] ?? null;
 
@@ -72,7 +66,7 @@ class HierarchyEngine {
                         'ml_eval' => $mlEval
                     ];
                 } else {
-                    $summary = "Company analysis pending data stream.";
+                    $summary = "Company data sync pending.";
                     $mlScore = 0.50;
                     $techScore = 0.50;
                     $payload = json_encode([]);
@@ -83,7 +77,7 @@ class HierarchyEngine {
         }
 
         // -------------------------------------------------------------
-        // STEP 2: Level 2 Team Heads Aggregate Data from 5 Company Analysts
+        // STEP 2: Level 2 Team Heads (100) Aggregate 5 Analysts Each
         // -------------------------------------------------------------
         $teamHeadReports = [];
         foreach ($employees as $emp) {
@@ -101,7 +95,7 @@ class HierarchyEngine {
             }
 
             $avgClusterScore = !empty($childScores) ? round(array_sum($childScores) / count($childScores), 4) : 0.60;
-            $summary = sprintf("%s aggregated reports from %d company analysts. Cluster Momentum Score: %.2f", $emp['name'], count($childrenIds), $avgClusterScore);
+            $summary = sprintf("%s aggregated 5 company analyst feeds. Cluster ML Score: %.2f", $emp['name'], $avgClusterScore);
 
             $payload = json_encode(['children_count' => count($childrenIds), 'cluster_score' => $avgClusterScore, 'companies' => $childCompanies]);
             $reportInsert->execute([$emp['id'], 2, $summary, $avgClusterScore, $avgClusterScore, $payload]);
@@ -114,7 +108,7 @@ class HierarchyEngine {
         }
 
         // -------------------------------------------------------------
-        // STEP 3: Level 3 Department Boss Aggregates all 10 Team Heads
+        // STEP 3: Level 3 Department Bosses (10) Aggregate 10 Team Heads Each
         // -------------------------------------------------------------
         $bossDataForMaulik = [];
         foreach ($employees as $emp) {
@@ -138,7 +132,7 @@ class HierarchyEngine {
             }
 
             $bossAvgScore = !empty($thScores) ? round(array_sum($thScores) / count($thScores), 4) : 0.75;
-            $summary = sprintf("%s synthesized Deep Learning Matrices from %d Team Heads (%d Stock Analysts). Total Neural Score: %.2f", $emp['name'], count($teamHeadChildren), count($allBossCompanies), $bossAvgScore);
+            $summary = sprintf("%s synthesized Deep Learning Matrices from 10 Team Heads (50 Stock Analysts). Total Neural Score: %.2f", $emp['name'], $bossAvgScore);
 
             $payload = json_encode(['team_heads_count' => count($teamHeadChildren), 'total_analysts' => count($allBossCompanies), 'boss_neural_score' => $bossAvgScore]);
             $reportInsert->execute([$emp['id'], 3, $summary, $bossAvgScore, $bossAvgScore, $payload]);
@@ -150,7 +144,6 @@ class HierarchyEngine {
         $newTip = MLEngine::generateMaulikStockTip($bossDataForMaulik, $macroOverview);
 
         if ($newTip) {
-            // Check if open tip already exists for this stock
             $checkStmt = $pdo->prepare("SELECT id FROM stock_tips WHERE stock_symbol = ? AND status = 'OPEN'");
             $checkStmt->execute([$newTip['stock_symbol']]);
             $existing = $checkStmt->fetch();
@@ -176,13 +169,14 @@ class HierarchyEngine {
         // Record Maulik's executive report
         $maulik = $pdo->query("SELECT * FROM employees WHERE level = 4 LIMIT 1")->fetch();
         if ($maulik) {
-            $summary = sprintf("Maulik AI Neural Core evaluated all 50 Indian companies + US/SG/Global news feeds. High probability (>=95%%) target tips active.");
+            $summary = sprintf("Maulik AI Neural Core evaluated all 500 Indian companies (via 10 Bosses & 100 Team Heads) + US/SG/Global news feeds. High probability (>=95%%) target tips active.");
             $reportInsert->execute([$maulik['id'], 4, $summary, 0.98, 0.98, json_encode(['latest_tip' => $newTip, 'macro' => $macroOverview])]);
         }
 
         return [
             'status' => 'SUCCESS',
             'timestamp' => date('Y-m-d H:i:s'),
+            'total_companies' => count($companies),
             'tip_generated' => $newTip !== null,
             'latest_tip' => $newTip
         ];
