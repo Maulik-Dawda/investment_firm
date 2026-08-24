@@ -1,16 +1,15 @@
 <?php
-// Configuration File for Investment Firm 24/7 Virtual Office
+// Configuration File for Investment Firm 24/7 Virtual Office (Stateless In-Memory Engine)
 
 define('APP_NAME', 'Maulik Capital & AI Investment Firm');
 define('APP_ROOT', __DIR__);
-define('DB_PATH', APP_ROOT . '/database/investment_firm.sqlite');
 define('TARGET_PROBABILITY', 0.95);
 
 // Set timezone
 date_default_timezone_set('Asia/Kolkata');
 
 // Error handling
-error_reporting(E_ALL);
+error_reporting(E_ALL & ~E_NOTICE);
 ini_set('display_errors', 1);
 
 // Helper function for JSON response

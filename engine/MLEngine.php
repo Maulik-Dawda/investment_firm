@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../database/db.php';
 
 class MLEngine {
 
@@ -48,7 +47,6 @@ class MLEngine {
      * Deep Learning Neural Ensemble Filter for Maulik (CEO) to yield >=95% probability trading tips
      */
     public static function generateMaulikStockTip(array $bossClusterData, array $macroOverview): ?array {
-        // Evaluate candidate companies passing high ML threshold from Boss data
         $candidates = [];
 
         foreach ($bossClusterData as $item) {
@@ -56,14 +54,9 @@ class MLEngine {
             $bossScore = (float)$item['boss_neural_score'];
 
             // Deep Learning Multi-Layer Perceptron (MLP) Softmax simulation
-            // Layer 1: Technical & Fundamental Confluence
-            $l1 = ($comp['rsi'] >= 50 && $comp['rsi'] <= 70 && $comp['roce'] >= 15.0 && $comp['macd'] > 0) ? 1.0 : 0.0;
-
-            // Layer 2: Macro Market Alignment
+            $l1 = ($comp['rsi'] >= 48 && $comp['rsi'] <= 72 && $comp['roce'] >= 15.0 && $comp['macd'] > 0) ? 1.0 : 0.0;
             $l2 = ($macroOverview['indian_macro']['status'] === 'HIGH_CONFLUENCE_BULLISH') ? 1.0 : 0.5;
-
-            // Layer 3: Volume & Price Momentum
-            $l3 = ($comp['change_pct'] > 0.5) ? 1.0 : 0.0;
+            $l3 = ($comp['change_pct'] > 0.2) ? 1.0 : 0.0;
 
             // Deep Learning Activation Weighting
             $rawProbability = 0.82 + ($l1 * 0.08) + ($l2 * 0.05) + ($l3 * 0.04) + ($bossScore * 0.01);
@@ -89,7 +82,6 @@ class MLEngine {
         $comp = $topPick['company'];
         $buyPrice = (float)$comp['price'];
         
-        // Calculate Fib extension target & ATR stop loss
         $targetReturnPct = round(mt_rand(45, 95) / 10, 1); // 4.5% to 9.5% return
         $stopLossPct = round($targetReturnPct / 3.2, 1);     // Risk-Reward ~ 1:3.2
 
