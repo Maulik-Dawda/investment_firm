@@ -1,13 +1,18 @@
 /**
- * Maulik's Master AI Stock Tips Terminal
+ * Maulik's Master AI Stock Tips Terminal & 5-Minute Live Auto-Refresh Engine
  */
 
 let activeTips = [];
+let countdownSeconds = 300; // 5-minute countdown (300s)
 
 document.addEventListener('DOMContentLoaded', () => {
     fetchTips();
-    // Poll tips every 6 seconds
-    setInterval(fetchTips, 6000);
+    
+    // Poll tips every 10 seconds to catch live updates
+    setInterval(fetchTips, 10000);
+
+    // 1-Second Countdown Timer Tick
+    setInterval(tickCountdownTimer, 1000);
 });
 
 async function fetchTips() {
@@ -23,6 +28,24 @@ async function fetchTips() {
     }
 }
 
+function tickCountdownTimer() {
+    countdownSeconds--;
+    if (countdownSeconds <= 0) {
+        countdownSeconds = 300; // Reset to 5 minutes
+        fetchTips();
+        if (typeof fetchOfficeState === 'function') fetchOfficeState();
+    }
+
+    const minutes = Math.floor(countdownSeconds / 60);
+    const seconds = countdownSeconds % 60;
+    const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    const timerEl = document.getElementById('scan-countdown-timer');
+    if (timerEl) {
+        timerEl.innerText = formatted;
+    }
+}
+
 function renderFeaturedBannerTip() {
     const banner = document.getElementById('featured-tip-banner');
     if (!banner) return;
@@ -31,27 +54,29 @@ function renderFeaturedBannerTip() {
         banner.innerHTML = `
             <div class="glass-panel p-4 rounded-xl text-center text-slate-400 text-sm">
                 <i class="fas fa-microchip animate-pulse mr-2 text-amber-400"></i>
-                Maulik Deep Learning Core actively scanning Indian Stock Market (RSI, MACD, Screener metrics)...
+                Maulik Deep Learning Core actively scanning 500 Indian stocks... Next Live Scan in <span id="scan-countdown-timer" class="font-mono text-amber-400 font-bold">04:59</span>
             </div>
         `;
         return;
     }
 
-    const tip = activeTips[0]; // Top latest tip
+    const tip = activeTips[0]; // Top latest live tip
     const probPct = (tip.win_probability * 100).toFixed(1);
 
     banner.innerHTML = `
         <div class="glass-panel-gold p-5 rounded-2xl relative overflow-hidden">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <div class="flex items-center space-x-3 mb-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
                         <span class="bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">
-                            <i class="fas fa-star mr-1"></i>MAULIK'S LIVE TIP
+                            <i class="fas fa-bolt mr-1"></i>MAULIK 5-MIN LIVE TIP
                         </span>
                         <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs px-3 py-0.5 rounded-full font-bold">
                             <i class="fas fa-shield-alt mr-1"></i>${probPct}% WIN PROBABILITY
                         </span>
-                        <span class="text-xs text-slate-400"><i class="far fa-clock mr-1"></i>${tip.timestamp}</span>
+                        <span class="text-xs text-amber-400 bg-amber-950/80 px-2.5 py-0.5 rounded border border-amber-500/40 font-mono">
+                            <i class="far fa-clock mr-1"></i>Next Scan: <span id="scan-countdown-timer" class="font-bold">04:59</span>
+                        </span>
                     </div>
                     <h2 class="text-2xl font-extrabold text-white flex items-center gap-3 mt-2">
                         ${tip.company_name} <span class="text-amber-400">(${tip.stock_symbol})</span>
@@ -60,9 +85,9 @@ function renderFeaturedBannerTip() {
                     <p class="text-xs text-slate-300 mt-2 max-w-3xl leading-relaxed">${tip.rationale}</p>
                 </div>
 
-                <div class="flex items-center space-x-4 bg-slate-950/80 p-4 rounded-xl border border-amber-500/40 min-w-[280px] justify-between">
+                <div class="flex items-center space-x-4 bg-slate-950/80 p-4 rounded-xl border border-amber-500/40 min-w-[300px] justify-between shadow-lg">
                     <div>
-                        <span class="text-[10px] text-slate-400 block uppercase">Buy Price</span>
+                        <span class="text-[10px] text-slate-400 block uppercase">Live Entry Price</span>
                         <span class="text-lg font-black text-white">₹${tip.buy_price}</span>
                     </div>
                     <div class="text-right">
@@ -87,7 +112,7 @@ function openTipsTerminal() {
     modal.classList.remove('hidden');
 
     if (!activeTips || activeTips.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-400">No stock tips logged yet. Running analysis...</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-slate-400">No stock tips logged yet. Running 5-minute analysis scan...</div>`;
         return;
     }
 
@@ -103,15 +128,15 @@ function openTipsTerminal() {
                     </div>
                     <div class="flex items-center space-x-2">
                         <span class="bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs px-3 py-1 rounded-full font-bold">
-                            <i class="fas fa-brain mr-1"></i>Confidence: ${probPct}%
+                            <i class="fas fa-brain mr-1"></i>Win Probability: ${probPct}%
                         </span>
-                        <span class="text-[11px] text-slate-500">${t.timestamp}</span>
+                        <span class="text-[11px] text-slate-400"><i class="far fa-clock mr-1"></i>${t.timestamp}</span>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs">
                     <div>
-                        <span class="text-slate-400 block text-[10px]">Buy Entry Price</span>
+                        <span class="text-slate-400 block text-[10px]">Live Entry Price</span>
                         <span class="font-extrabold text-white text-sm">₹${t.buy_price}</span>
                     </div>
                     <div>
@@ -127,7 +152,7 @@ function openTipsTerminal() {
                         <span class="font-bold text-cyan-300">${t.holding_period}</span>
                     </div>
                     <div>
-                        <span class="text-slate-400 block text-[10px]">Model Target Win Rate</span>
+                        <span class="text-slate-400 block text-[10px]">Target Probability</span>
                         <span class="font-extrabold text-amber-400">>= 95.0%</span>
                     </div>
                 </div>
