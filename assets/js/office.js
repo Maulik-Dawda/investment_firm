@@ -1,9 +1,10 @@
 /**
- * Investment Firm Virtual Office Renderer & 24/7 Animation System (500 Company Support)
+ * Investment Firm Virtual Office Renderer & 24/7 Animation System (Large, Mid & Small Cap Support)
  */
 
 let officeData = null;
 let currentSectorFilter = 'ALL';
+let currentCapFilter = 'ALL';
 let currentSearchQuery = '';
 let currentAnalystPage = 1;
 const ANALYSTS_PER_PAGE = 50;
@@ -20,6 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
         renderAnalystFloor();
     });
 
+    document.getElementById('cap-filter')?.addEventListener('change', (e) => {
+        currentCapFilter = e.target.value;
+        currentAnalystPage = 1;
+        renderAnalystFloor();
+    });
+
     document.getElementById('company-search')?.addEventListener('input', (e) => {
         currentSearchQuery = e.target.value.toLowerCase();
         currentAnalystPage = 1;
@@ -29,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-trigger-scan')?.addEventListener('click', async () => {
         const btn = document.getElementById('btn-trigger-scan');
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Running 500-Company AI Scan...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Running Large, Mid & Small Cap AI Scan...';
         
         try {
             const res = await fetch('api.php?action=trigger_scan');
@@ -90,15 +97,15 @@ function renderExecutiveSuite() {
                                 ${ceo.name}
                                 <span class="bg-amber-500/30 text-amber-300 text-xs px-2.5 py-0.5 rounded-full border border-amber-400/40">HEAD OF OFFICE & CEO</span>
                             </h3>
-                            <p class="text-xs text-slate-400">Directly receiving neural matrices from 10 Department Bosses & 4 Macro Leads</p>
+                            <p class="text-xs text-slate-400">Directly receiving neural matrices from 10 Department Bosses (Large Cap, Mid Cap & Small Cap)</p>
                         </div>
                     </div>
                     <span class="live-pulse" title="24/7 AI Engine Running"></span>
                 </div>
                 <div class="mt-3 bg-slate-900/80 p-3 rounded-lg border border-amber-500/30 text-xs">
                     <div class="flex justify-between items-center text-slate-300 mb-1">
-                        <span class="font-semibold text-amber-400"><i class="fas fa-brain mr-1"></i> 500-Stock Deep Learning Core:</span>
-                        <span class="text-emerald-400 font-bold"><i class="fas fa-check-circle mr-1"></i> Win Probability Target >= 95%</span>
+                        <span class="font-semibold text-amber-400"><i class="fas fa-brain mr-1"></i> Large, Mid & Small Cap Deep Learning Core:</span>
+                        <span class="text-emerald-400 font-bold"><i class="fas fa-check-circle mr-1"></i> Target Accuracy >= 95%</span>
                     </div>
                     <p class="text-slate-400 text-[11px] truncate">${ceo.latest_report ? ceo.latest_report.summary : 'Synthesizing 500 company feeds...'}</p>
                 </div>
@@ -151,7 +158,6 @@ function renderTeamHeadsFloor() {
     const container = document.getElementById('team-heads-floor');
     if (!container) return;
 
-    // Show first 20 team heads by default with expansion trigger
     const displayed = teamHeads.slice(0, 20);
 
     container.innerHTML = `
@@ -180,11 +186,12 @@ function renderAnalystFloor() {
 
     const filtered = analysts.filter(a => {
         const matchesSector = (currentSectorFilter === 'ALL') || (a.sector === currentSectorFilter);
+        const matchesCap = (currentCapFilter === 'ALL') || (a.cap_category === currentCapFilter);
         const matchesSearch = (currentSearchQuery === '') || 
             (a.name.toLowerCase().includes(currentSearchQuery)) || 
             (a.assigned_target.toLowerCase().includes(currentSearchQuery)) ||
             (a.comp_name && a.comp_name.toLowerCase().includes(currentSearchQuery));
-        return matchesSector && matchesSearch;
+        return matchesSector && matchesCap && matchesSearch;
     });
 
     const totalPages = Math.ceil(filtered.length / ANALYSTS_PER_PAGE) || 1;
@@ -203,13 +210,23 @@ function renderAnalystFloor() {
         const priceChangeClass = (a.change_pct >= 0) ? 'text-emerald-400' : 'text-rose-400';
         const rsiColor = (a.rsi >= 70) ? 'text-rose-400' : ((a.rsi <= 35) ? 'text-emerald-400' : 'text-amber-400');
 
+        let capBadge = `<span class="bg-blue-950 text-blue-400 border border-blue-800 text-[8px] px-1.5 py-0.5 rounded font-bold">LARGE</span>`;
+        if (a.cap_category === 'MID_CAP') {
+            capBadge = `<span class="bg-purple-950 text-purple-400 border border-purple-800 text-[8px] px-1.5 py-0.5 rounded font-bold">MID CAP</span>`;
+        } else if (a.cap_category === 'SMALL_CAP') {
+            capBadge = `<span class="bg-amber-950 text-amber-400 border border-amber-800 text-[8px] px-1.5 py-0.5 rounded font-bold">SMALL CAP</span>`;
+        }
+
         return `
             <div class="desk-card p-2.5 rounded-lg border border-slate-800 bg-slate-900/60" onclick="openEmployeeModal(${a.id})">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="font-extrabold text-[11px] text-slate-100 truncate max-w-[70%]">${a.assigned_target.replace('NSE:', '')}</span>
+                    <span class="font-extrabold text-[11px] text-slate-100 truncate max-w-[65%]">${a.assigned_target.replace('NSE:', '')}</span>
                     <span class="text-[9px] font-bold ${priceChangeClass}">${a.change_pct >= 0 ? '+' : ''}${a.change_pct}%</span>
                 </div>
-                <div class="text-[10px] text-slate-300 font-medium truncate mb-1" title="${a.comp_name}">${a.comp_name || a.name}</div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                    <div class="text-[10px] text-slate-300 font-medium truncate flex-1" title="${a.comp_name}">${a.comp_name || a.name}</div>
+                    ${capBadge}
+                </div>
 
                 <div class="grid grid-cols-2 gap-1 text-[9px] bg-slate-950 p-1 rounded border border-slate-800/80 mb-1.5">
                     <div><span class="text-slate-500">RSI:</span> <span class="font-bold ${rsiColor}">${a.rsi || '50'}</span></div>

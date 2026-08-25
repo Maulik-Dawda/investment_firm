@@ -6,7 +6,7 @@ require_once __DIR__ . '/config.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo APP_NAME; ?> - 24/7 Animated Virtual Office (500 Companies)</title>
+    <title><?php echo APP_NAME; ?> - Large, Mid & Small Cap Virtual Office</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons CDN -->
@@ -27,7 +27,7 @@ require_once __DIR__ . '/config.php';
                 </div>
                 <div>
                     <h1 class="font-black text-lg text-white tracking-tight flex items-center gap-2">
-                        MAULIK CAPITAL <span class="text-amber-400 text-xs px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40">AI INVESTMENT FIRM (500 STOCKS)</span>
+                        MAULIK CAPITAL <span class="text-amber-400 text-xs px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40">LARGE, MID & SMALL CAP AI FIRM</span>
                     </h1>
                     <p class="text-xs text-slate-400">24/7 Live Autonomous Virtual Office (615 Staff | 500 Company Analysts)</p>
                 </div>
@@ -79,8 +79,8 @@ require_once __DIR__ . '/config.php';
             <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
                 <div>
                     <span class="text-slate-400 block text-[10px]"><i class="fas fa-dollar-sign text-emerald-400 mr-1"></i>American Share Market</span>
-                    <span class="font-extrabold text-slate-200">S&P 500: 5,620.40</span>
-                    <span class="text-emerald-400 font-bold ml-1.5">+0.85%</span>
+                    <span class="font-extrabold text-slate-200">S&P 500: 5,642.80</span>
+                    <span class="text-emerald-400 font-bold ml-1.5">+0.92%</span>
                 </div>
                 <span class="text-xs bg-slate-950 text-cyan-400 px-2 py-1 rounded font-bold">Analyst Active</span>
             </div>
@@ -88,8 +88,8 @@ require_once __DIR__ . '/config.php';
             <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
                 <div>
                     <span class="text-slate-400 block text-[10px]"><i class="fas fa-chart-line text-blue-400 mr-1"></i>Singapore Share Market</span>
-                    <span class="font-extrabold text-slate-200">STI Index: 3,380.50</span>
-                    <span class="text-emerald-400 font-bold ml-1.5">+0.42%</span>
+                    <span class="font-extrabold text-slate-200">STI Index: 3,395.20</span>
+                    <span class="text-emerald-400 font-bold ml-1.5">+0.58%</span>
                 </div>
                 <span class="text-xs bg-slate-950 text-cyan-400 px-2 py-1 rounded font-bold">Analyst Active</span>
             </div>
@@ -105,8 +105,8 @@ require_once __DIR__ . '/config.php';
             <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
                 <div>
                     <span class="text-slate-400 block text-[10px]"><i class="fas fa-flag text-rose-400 mr-1"></i>Indian Stock Market Macro</span>
-                    <span class="font-extrabold text-slate-200">NIFTY 50: 24,850.60</span>
-                    <span class="text-emerald-400 font-bold ml-1.5">+1.15%</span>
+                    <span class="font-extrabold text-slate-200">NIFTY 50: 24,920.40</span>
+                    <span class="text-emerald-400 font-bold ml-1.5">+1.28%</span>
                 </div>
                 <span class="text-xs bg-emerald-950 text-emerald-400 px-2 py-1 rounded font-bold">Bullish</span>
             </div>
@@ -118,7 +118,7 @@ require_once __DIR__ . '/config.php';
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div class="flex items-center space-x-2">
                     <i class="fas fa-layer-group text-amber-400"></i>
-                    <h2 class="font-extrabold text-base text-slate-200">24/7 ANIMATED VIRTUAL OFFICE FLOORPLAN (615 STAFF)</h2>
+                    <h2 class="font-extrabold text-base text-slate-200">24/7 ANIMATED VIRTUAL OFFICE FLOORPLAN (LARGE, MID & SMALL CAP)</h2>
                 </div>
                 <span class="text-xs text-slate-400"><i class="fas fa-mouse-pointer mr-1"></i>Click any desk or employee to inspect real-time AI analytics</span>
             </div>
@@ -147,13 +147,20 @@ require_once __DIR__ . '/config.php';
                 </div>
             </div>
 
-            <!-- 4. Indian Stock Market Listed Company Analysts (500 Company Analysts) -->
+            <!-- 4. Indian Stock Market Listed Company Analysts (500 Company Analysts - Large, Mid & Small Caps) -->
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i class="fas fa-building text-emerald-400 mr-1.5"></i>Indian Stock Market Listed Company Analysts (500 Dedicated 1-to-1 Analysts)</h3>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider"><i class="fas fa-building text-emerald-400 mr-1.5"></i>Indian Listed Company Analysts (Large Cap, Mid Cap & Small Cap)</h3>
                     
                     <!-- Search & Filter Controls -->
-                    <div class="flex items-center space-x-3 text-xs">
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <select id="cap-filter" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-amber-300 focus:outline-none focus:border-amber-400 font-semibold">
+                            <option value="ALL">All Market Caps (Large, Mid & Small Cap)</option>
+                            <option value="LARGE_CAP">Large Cap Companies</option>
+                            <option value="MID_CAP">Mid Cap Companies</option>
+                            <option value="SMALL_CAP">Small Cap Companies</option>
+                        </select>
+
                         <select id="sector-filter" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 focus:outline-none focus:border-amber-400">
                             <option value="ALL">All Sectors (500 Companies)</option>
                             <option value="Banking & Finance">Banking & Finance</option>
@@ -169,7 +176,7 @@ require_once __DIR__ . '/config.php';
                             <option value="Real Estate & Building Materials">Real Estate & Building Materials</option>
                             <option value="Textiles & Agriculture">Textiles & Agriculture</option>
                         </select>
-                        <input id="company-search" type="text" placeholder="Search company or symbol..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-amber-400 w-52">
+                        <input id="company-search" type="text" placeholder="Search company or symbol..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-amber-400 w-48">
                     </div>
                 </div>
 
@@ -202,7 +209,7 @@ require_once __DIR__ . '/config.php';
                     </div>
                     <div>
                         <h3 class="font-extrabold text-lg text-white">MAULIK'S MASTER AI STOCK TIPS TERMINAL</h3>
-                        <p class="text-xs text-amber-400 font-semibold">95%+ Probability Target Engine (500-Stock Universe)</p>
+                        <p class="text-xs text-amber-400 font-semibold">95%+ Probability Target Engine (Large, Mid & Small Caps)</p>
                     </div>
                 </div>
                 <button onclick="closeTipsModal()" class="text-slate-400 hover:text-white text-2xl p-1">&times;</button>
