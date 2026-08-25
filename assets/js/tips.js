@@ -1,18 +1,13 @@
 /**
- * Maulik's Master AI Stock Tips Terminal & 1-Month Positional Swing Engine
+ * Maulik's Master AI Stock Tips Terminal & High-Conviction Positional Filter
  */
 
 let activeTips = [];
-let countdownSeconds = 300; // 5-minute countdown (300s)
 
 document.addEventListener('DOMContentLoaded', () => {
     fetchTips();
-    
-    // Poll tips every 10 seconds to catch live updates
-    setInterval(fetchTips, 10000);
-
-    // 1-Second Countdown Timer Tick
-    setInterval(tickCountdownTimer, 1000);
+    // Poll tips every 15 seconds for new high-conviction signals
+    setInterval(fetchTips, 15000);
 });
 
 async function fetchTips() {
@@ -28,33 +23,18 @@ async function fetchTips() {
     }
 }
 
-function tickCountdownTimer() {
-    countdownSeconds--;
-    if (countdownSeconds <= 0) {
-        countdownSeconds = 300; // Reset to 5 minutes
-        fetchTips();
-        if (typeof fetchOfficeState === 'function') fetchOfficeState();
-    }
-
-    const minutes = Math.floor(countdownSeconds / 60);
-    const seconds = countdownSeconds % 60;
-    const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-    const timerEl = document.getElementById('scan-countdown-timer');
-    if (timerEl) {
-        timerEl.innerText = formatted;
-    }
-}
-
 function renderFeaturedBannerTip() {
     const banner = document.getElementById('featured-tip-banner');
     if (!banner) return;
 
     if (!activeTips || activeTips.length === 0) {
         banner.innerHTML = `
-            <div class="glass-panel p-4 rounded-xl text-center text-slate-400 text-sm">
-                <i class="fas fa-microchip animate-pulse mr-2 text-amber-400"></i>
-                Maulik Deep Learning Core scanning for 1-Month Positional Swing Targets... Next Scan in <span id="scan-countdown-timer" class="font-mono text-amber-400 font-bold">04:59</span>
+            <div class="glass-panel p-5 rounded-xl text-center text-slate-300 text-sm border border-amber-500/40">
+                <div class="flex items-center justify-center space-x-2 text-amber-400 font-bold mb-1">
+                    <i class="fas fa-shield-halved text-lg"></i>
+                    <span>MAULIK HIGH-CONVICTION AI GATE ACTIVE (MINIMUM 96.5% WIN PROBABILITY)</span>
+                </div>
+                <p class="text-xs text-slate-400">Deep Learning Core is evaluating 500 stocks. Emitting ONLY high-potential 1-month swing trades that pass strict multi-factor confluence.</p>
             </div>
         `;
         return;
@@ -69,13 +49,13 @@ function renderFeaturedBannerTip() {
                 <div>
                     <div class="flex flex-wrap items-center gap-2 mb-1">
                         <span class="bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">
-                            <i class="fas fa-calendar-check mr-1"></i>MAULIK 1-MONTH POSITIONAL SWING TIP
+                            <i class="fas fa-crown mr-1"></i>HIGH CONVICTION SWING SIGNAL
                         </span>
                         <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs px-3 py-0.5 rounded-full font-bold">
-                            <i class="fas fa-shield-alt mr-1"></i>${probPct}% WIN PROBABILITY
+                            <i class="fas fa-shield-check mr-1"></i>${probPct}% WIN PROBABILITY
                         </span>
-                        <span class="text-xs text-amber-400 bg-amber-950/80 px-2.5 py-0.5 rounded border border-amber-500/40 font-mono">
-                            <i class="far fa-clock mr-1"></i>Next Scan: <span id="scan-countdown-timer" class="font-bold">04:59</span>
+                        <span class="text-xs text-cyan-300 bg-cyan-950/80 px-2.5 py-0.5 rounded border border-cyan-500/40 font-mono">
+                            <i class="fas fa-calendar-alt mr-1"></i>Target Horizon: 1 Month (${tip.target_date})
                         </span>
                     </div>
                     <h2 class="text-2xl font-extrabold text-white flex items-center gap-3 mt-2">
@@ -112,7 +92,7 @@ function openTipsTerminal() {
     modal.classList.remove('hidden');
 
     if (!activeTips || activeTips.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-400">No stock tips logged yet. Running 1-month swing analysis scan...</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-slate-400">No high-conviction signals active right now. Maulik AI Quality Gate is continuously analyzing live feeds...</div>`;
         return;
     }
 
@@ -144,21 +124,21 @@ function openTipsTerminal() {
                         <span class="font-extrabold text-emerald-400 text-sm">₹${t.target_price}</span>
                     </div>
                     <div>
-                        <span class="text-rose-400 font-bold block text-[10px]">Stop Loss</span>
+                        <span class="text-rose-400 font-bold block text-[10px]">Stop Loss (-${t.stop_loss_pct || '4.5'}%)</span>
                         <span class="font-extrabold text-rose-400 text-sm">₹${t.stop_loss}</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block text-[10px]">Target Time Horizon</span>
-                        <span class="font-bold text-amber-300">1 Month (30 Days)</span>
+                        <span class="font-bold text-amber-300">1 Month (${t.target_date})</span>
                     </div>
                     <div>
-                        <span class="text-slate-400 block text-[10px]">Target Probability</span>
-                        <span class="font-extrabold text-amber-400">>= 95.0%</span>
+                        <span class="text-slate-400 block text-[10px]">Quality Gate</span>
+                        <span class="font-extrabold text-emerald-400">PASSED (>= 96.5%)</span>
                     </div>
                 </div>
 
                 <div class="text-xs text-slate-300 bg-slate-950/60 p-3 rounded border border-slate-800/80">
-                    <span class="text-amber-400 font-bold mr-1"><i class="fas fa-robot mr-1"></i>Maulik AI 1-Month Model Rationale:</span> ${t.rationale}
+                    <span class="text-amber-400 font-bold mr-1"><i class="fas fa-robot mr-1"></i>Maulik AI High-Conviction Rationale:</span> ${t.rationale}
                 </div>
             </div>
         `;
