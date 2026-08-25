@@ -1,5 +1,5 @@
 /**
- * Maulik's Master AI Stock Tips Terminal & 5-Minute Live Auto-Refresh Engine
+ * Maulik's Master AI Stock Tips Terminal & 1-Month Positional Swing Engine
  */
 
 let activeTips = [];
@@ -54,7 +54,7 @@ function renderFeaturedBannerTip() {
         banner.innerHTML = `
             <div class="glass-panel p-4 rounded-xl text-center text-slate-400 text-sm">
                 <i class="fas fa-microchip animate-pulse mr-2 text-amber-400"></i>
-                Maulik Deep Learning Core actively scanning 500 Indian stocks... Next Live Scan in <span id="scan-countdown-timer" class="font-mono text-amber-400 font-bold">04:59</span>
+                Maulik Deep Learning Core scanning for 1-Month Positional Swing Targets... Next Scan in <span id="scan-countdown-timer" class="font-mono text-amber-400 font-bold">04:59</span>
             </div>
         `;
         return;
@@ -69,7 +69,7 @@ function renderFeaturedBannerTip() {
                 <div>
                     <div class="flex flex-wrap items-center gap-2 mb-1">
                         <span class="bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">
-                            <i class="fas fa-bolt mr-1"></i>MAULIK 5-MIN LIVE TIP
+                            <i class="fas fa-calendar-check mr-1"></i>MAULIK 1-MONTH POSITIONAL SWING TIP
                         </span>
                         <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs px-3 py-0.5 rounded-full font-bold">
                             <i class="fas fa-shield-alt mr-1"></i>${probPct}% WIN PROBABILITY
@@ -85,13 +85,13 @@ function renderFeaturedBannerTip() {
                     <p class="text-xs text-slate-300 mt-2 max-w-3xl leading-relaxed">${tip.rationale}</p>
                 </div>
 
-                <div class="flex items-center space-x-4 bg-slate-950/80 p-4 rounded-xl border border-amber-500/40 min-w-[300px] justify-between shadow-lg">
+                <div class="flex items-center space-x-4 bg-slate-950/80 p-4 rounded-xl border border-amber-500/40 min-w-[320px] justify-between shadow-lg">
                     <div>
                         <span class="text-[10px] text-slate-400 block uppercase">Live Entry Price</span>
                         <span class="text-lg font-black text-white">₹${tip.buy_price}</span>
                     </div>
                     <div class="text-right">
-                        <span class="text-[10px] text-emerald-400 block uppercase font-bold">Target (+${tip.expected_return_pct}%)</span>
+                        <span class="text-[10px] text-emerald-400 block uppercase font-bold">1-Mo Target (+${tip.expected_return_pct}%)</span>
                         <span class="text-lg font-black text-emerald-400">₹${tip.target_price}</span>
                     </div>
                     <div class="border-l border-slate-800 pl-3 text-right">
@@ -112,7 +112,7 @@ function openTipsTerminal() {
     modal.classList.remove('hidden');
 
     if (!activeTips || activeTips.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-400">No stock tips logged yet. Running 5-minute analysis scan...</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-slate-400">No stock tips logged yet. Running 1-month swing analysis scan...</div>`;
         return;
     }
 
@@ -140,7 +140,7 @@ function openTipsTerminal() {
                         <span class="font-extrabold text-white text-sm">₹${t.buy_price}</span>
                     </div>
                     <div>
-                        <span class="text-emerald-400 font-bold block text-[10px]">Target Price (+${t.expected_return_pct}%)</span>
+                        <span class="text-emerald-400 font-bold block text-[10px]">1-Month Target (+${t.expected_return_pct}%)</span>
                         <span class="font-extrabold text-emerald-400 text-sm">₹${t.target_price}</span>
                     </div>
                     <div>
@@ -148,8 +148,8 @@ function openTipsTerminal() {
                         <span class="font-extrabold text-rose-400 text-sm">₹${t.stop_loss}</span>
                     </div>
                     <div>
-                        <span class="text-slate-400 block text-[10px]">Horizon / Duration</span>
-                        <span class="font-bold text-cyan-300">${t.holding_period}</span>
+                        <span class="text-slate-400 block text-[10px]">Target Time Horizon</span>
+                        <span class="font-bold text-amber-300">1 Month (30 Days)</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block text-[10px]">Target Probability</span>
@@ -158,7 +158,7 @@ function openTipsTerminal() {
                 </div>
 
                 <div class="text-xs text-slate-300 bg-slate-950/60 p-3 rounded border border-slate-800/80">
-                    <span class="text-amber-400 font-bold mr-1"><i class="fas fa-robot mr-1"></i>Maulik AI Rationale:</span> ${t.rationale}
+                    <span class="text-amber-400 font-bold mr-1"><i class="fas fa-robot mr-1"></i>Maulik AI 1-Month Model Rationale:</span> ${t.rationale}
                 </div>
             </div>
         `;
